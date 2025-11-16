@@ -1,8 +1,6 @@
 import { redirect } from "next/navigation";
-
 import { createClient } from "@/lib/supabase/server";
-import { InfoIcon } from "lucide-react";
-import { FetchDataSteps } from "@/components/tutorial/fetch-data-steps";
+import { PricingCard } from "@/components/pricing-card";
 
 export default async function ProtectedPage() {
   const supabase = await createClient();
@@ -12,24 +10,42 @@ export default async function ProtectedPage() {
     redirect("/auth/login");
   }
 
+  const products = [
+    {
+      id: "prod_1HIs6NA3cea1ajFAbnIenB",
+      name: "Subscription Test",
+      description: "订阅模式，每月自动续费",
+      price: 20,
+      currency: "USD",
+      billingType: "recurring" as const,
+      billingPeriod: "月",
+    },
+    {
+      id: "prod_4DyrEtGeouJt82CR7tMiYx",
+      name: "Lifetime Test",
+      description: "一次性支付，终身使用",
+      price: 20,
+      currency: "USD",
+      billingType: "onetime" as const,
+      billingPeriod: "终身",
+    },
+  ];
+
   return (
-    <div className="flex-1 w-full flex flex-col gap-12">
-      <div className="w-full">
-        <div className="bg-accent text-sm p-3 px-5 rounded-md text-foreground flex gap-3 items-center">
-          <InfoIcon size="16" strokeWidth={2} />
-          This is a protected page that you can only see as an authenticated
-          user
+    <div className="flex-1 w-full flex flex-col items-center justify-center py-12 px-4">
+      <div className="max-w-6xl w-full">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold mb-4">选择您的方案</h1>
+          <p className="text-muted-foreground text-lg">
+            选择最适合您的付费方案
+          </p>
         </div>
-      </div>
-      <div className="flex flex-col gap-2 items-start">
-        <h2 className="font-bold text-2xl mb-4">Your user details</h2>
-        <pre className="text-xs font-mono p-3 rounded border max-h-32 overflow-auto">
-          {JSON.stringify(data.claims, null, 2)}
-        </pre>
-      </div>
-      <div>
-        <h2 className="font-bold text-2xl mb-4">Next steps</h2>
-        <FetchDataSteps />
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {products.map((product) => (
+            <PricingCard key={product.id} product={product} />
+          ))}
+        </div>
       </div>
     </div>
   );

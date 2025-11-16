@@ -15,7 +15,10 @@ DATABASE_URL=postgresql://postgres:your-password@db.your-project.supabase.co:543
 # 3. Creem API Key（测试环境）⭐ 新增
 CREEM_API_KEY=your-creem-test-api-key
 
-# 4. 网站 URL（用于支付回调）⭐ 新增
+# 4. Creem Webhook Secret（测试环境）⭐ 新增
+CREEM_WEBHOOK_SECRET=your-webhook-secret
+
+# 5. 网站 URL（用于支付回调）⭐ 新增
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
@@ -29,7 +32,15 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 4. 复制 **Test Mode API Key**
 5. 粘贴到 `.env.local` 的 `CREEM_API_KEY`
 
-### 2. 配置数据库 URL
+### 2. 获取 Creem Webhook Secret
+
+1. 在 Creem Dashboard 中
+2. 进入 **Developers** → **Webhooks**
+3. 创建或选择 webhook 端点
+4. 复制 **Webhook Secret**
+5. 粘贴到 `.env.local` 的 `CREEM_WEBHOOK_SECRET`
+
+### 3. 配置数据库 URL
 
 从 Supabase Dashboard 获取：
 1. 进入 **Project Settings** → **Database**
@@ -37,7 +48,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 3. 复制并替换密码
 4. 粘贴到 `.env.local` 的 `DATABASE_URL`
 
-### 3. 设置网站 URL
+### 4. 设置网站 URL
 
 - 开发环境：`http://localhost:3000`
 - 生产环境：您的实际域名（如 `https://yourdomain.com`）
@@ -59,8 +70,33 @@ pnpm db:push
 3. 查看两个价格卡片
 4. 点击"立即购买"测试支付流程
 
+## 🔗 配置 Webhook 端点
+
+### 开发环境
+
+使用 ngrok 创建公网隧道：
+
+```bash
+ngrok http 3000
+```
+
+然后在 Creem Dashboard 中配置 webhook URL：
+
+```
+https://your-ngrok-url.ngrok.io/api/payment/webhook
+```
+
+### 生产环境
+
+在 Creem Dashboard 中配置：
+
+```
+https://yourdomain.com/api/payment/webhook
+```
+
 ## 📚 详细文档
 
+- **Webhook 集成说明**: `WEBHOOK_INTEGRATION.md` ⭐ 新增
 - **Creem 集成说明**: `CREEM_INTEGRATION.md`
 - **Drizzle 配置说明**: `DRIZZLE_SETUP.md`
 - **数据库使用文档**: `lib/db/README.md`

@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     const requestId = `req_${Date.now()}_${user.id.substring(0, 8)}`;
 
     // 设置成功回调 URL
-    const successUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/protected/payment-success`;
+    const successUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/payment/success`;
 
     // 调用 Creem API 创建 checkout session
     const creemResponse = await fetch(`${CREEM_API_URL}/v1/checkouts`, {
